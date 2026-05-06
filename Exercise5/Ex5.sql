@@ -1,0 +1,16 @@
+CREATE DATABASE md_ss02_ex5;
+USE md_ss02_ex5;
+
+CREATE TABLE classes (
+    MaLop VARCHAR(15)  PRIMARY KEY NOT NULL,
+    TenLop VARCHAR(100) NOT NULL,
+    NamHoc CHAR(9) NOT NULL
+);
+CREATE TABLE students (
+    MaSV VARCHAR(15)  PRIMARY KEY NOT NULL,
+    HoTen VARCHAR(100) NOT NULL,
+    NgaySinh DATE NOT NULL,
+    GioTinh ENUM('Nam', 'Nu', 'Khac') NOT NULL,
+    MaLop VARCHAR(15),
+    FOREIGN KEY (MaLop) REFERENCES classes(MaLop)
+);
